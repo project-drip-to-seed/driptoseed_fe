@@ -5,14 +5,13 @@ import { Fragment } from "react";
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"] });
 
 // `image` (a dashboard screenshot under /public) fills a step's grey preview box, cropped to its form as in the design.
-// A step without one keeps an empty box. `phoneOnly` shows the picture on phones and leaves the box empty on wider screens.
+// A step without one keeps an empty box.
 type Step = {
   title: string;
   description: string;
   width: string;
   icon: string;
   image?: string;
-  phoneOnly?: boolean;
 };
 
 // Heroicons outlines, as in the design: upload tray, pencil, sparkles, check badge.
@@ -34,7 +33,6 @@ const creatorSteps: Step[] = [
     description: "Paste a link or upload a file, and add any guidelines.",
     width: "xl:w-[224px]",
     image: "/media/creators/dash-submit-v1.webp",
-    phoneOnly: true,
   },
   {
     title: "Editors cut the clips",
@@ -43,7 +41,6 @@ const creatorSteps: Step[] = [
       "Our editors find the best moments and turn them into short-form clips",
     width: "xl:w-[234px]",
     image: "/media/home/dash-insights.webp",
-    phoneOnly: true,
   },
   {
     title: "Clips go live",
@@ -51,7 +48,6 @@ const creatorSteps: Step[] = [
     description: "Editors post them across their own pages and platforms",
     width: "xl:w-[212px]",
     image: "/media/home/dash-review.webp",
-    phoneOnly: true,
   },
   {
     title: "Track every view",
@@ -59,7 +55,6 @@ const creatorSteps: Step[] = [
     description: "See views, reach and top clips in your dashboard",
     width: "xl:w-[212px]",
     image: "/media/home/dash-track.webp",
-    phoneOnly: true,
   },
 ];
 
@@ -202,7 +197,7 @@ const Steps = ({
             >
               {step.image && (
                 <div
-                  className={`relative aspect-[168/102] w-[93.4%] overflow-hidden rounded-lg shadow-[0_0_4px_rgba(0,0,0,0.06)] ${step.phoneOnly ? "sm:hidden" : ""}`}
+                  className="relative aspect-[168/102] w-[93.4%] overflow-hidden rounded-lg shadow-[0_0_4px_rgba(0,0,0,0.06)]"
                 >
                   <Image
                     src={step.image}
