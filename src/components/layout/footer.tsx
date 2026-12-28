@@ -3,14 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { solutionLinks, type NavigationLink } from "@/lib/navigation";
+import type { CSSProperties } from "react";
+import useEnter from "@/components/shared/use-enter";
+import { type NavigationLink } from "@/lib/navigation";
 
-const platformLinks: NavigationLink[] = solutionLinks;
+// How long a block waits before rising in (see .foot-in in globals.css).
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 const companyLinks: NavigationLink[] = [
   { name: "About", href: "/about" },
-  { name: "Our Framework", href: "/network" },
-  { name: "Resources", href: "/resources" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -23,19 +24,20 @@ const getStartedLinks: NavigationLink[] = [
 
 const legalLinks: NavigationLink[] = [
   { name: "Privacy Policy", href: "/privacy" },
-  { name: "Terms & Condition", href: "/terms" },
-  { name: "FAQs", href: "/faq" },
+  { name: "Terms & Conditions", href: "/terms" },
 ];
 
 const FooterColumn = ({
   title,
   links,
+  wait,
 }: {
   title: string;
   links: NavigationLink[];
+  wait: number;
 }) => (
-  <div className="flex w-1/2 shrink-0 flex-col items-start gap-5 sm:w-auto sm:min-w-[157px]">
-    <p className="font-[family-name:var(--font-inter)] font-medium uppercase text-[20px] leading-[1.2] text-white whitespace-nowrap">
+  <div style={delay(wait)} className="foot-in flex w-1/2 shrink-0 flex-col items-start gap-5 sm:w-auto sm:min-w-[157px]">
+    <p className="font-[family-name:var(--font-inter)] font-medium uppercase text-[20px] leading-[1.2] text-black whitespace-nowrap">
       {title}
     </p>
     <div className="flex flex-col gap-5 items-start">
@@ -43,7 +45,7 @@ const FooterColumn = ({
         <Link
           key={link.href}
           href={link.href}
-          className="whitespace-nowrap font-[family-name:var(--font-inter)] text-[16px] font-normal capitalize leading-[1.2] text-white transition-opacity hover:opacity-75"
+          className="foot-link whitespace-nowrap font-[family-name:var(--font-inter)] text-[16px] font-normal capitalize leading-[1.2] text-black"
         >
           {link.name}
         </Link>
@@ -62,7 +64,7 @@ const SocialIcon = ({
   <a
     href="#"
     aria-label={label}
-    className="flex items-center justify-center shrink-0 size-12 rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors"
+    className="flex items-center justify-center shrink-0 size-12 rounded-full text-black transition-[color,background-color,translate,rotate,scale] duration-300 hover:-translate-y-1.5 hover:rotate-6 hover:scale-110 hover:bg-[#780AC1] hover:text-white motion-reduce:transition-none"
   >
     {children}
   </a>
@@ -82,63 +84,48 @@ const ArrowIcon = () => (
 
 const Footer = () => {
   const pathname = usePathname();
+  const ref = useEnter<HTMLElement>(".foot-in, .foot-social");
   if (pathname?.startsWith("/dashboard")) return null;
 
   return (
-    <footer
-      className="relative w-full overflow-hidden px-5 pt-10 pb-10 sm:px-8 md:px-12 md:pt-[60px] lg:px-20"
-      style={{
-        background: "linear-gradient(180deg, #D59EFB 11%, #780AC1 142.75%)",
-      }}
-    >
+    <footer ref={ref} className="relative w-full overflow-hidden bg-white bg-[radial-gradient(#E4DCEA_1px,transparent_1px)] [background-size:28px_28px] px-5 py-10 text-black sm:px-8 md:px-12 lg:p-20">
       <div className="flex w-full flex-wrap items-start justify-between gap-y-10">
-        <div className="flex w-full shrink-0 flex-col items-start gap-[14px] sm:w-[324px]">
+        <div className="foot-in flex w-full shrink-0 flex-col items-start gap-[14px] sm:w-[324px]">
           <Image
-            src="/brand/drip_logo_white.svg"
+            src="/brand/drip_logo_black.svg"
             alt="Drip"
             width={605}
             height={350}
             className="h-14 w-auto"
             style={{ width: "auto" }}
           />
-          <p className="font-[family-name:var(--font-inter)] font-normal capitalize text-[16px] leading-[1.6] text-white">
-            We help creators grow beyond algorithms through strategic content
-            seeding, clipping, and distribution. Every piece of content gets
-            multiple opportunities to be discovered by the right audience.
+          <p className="font-[family-name:var(--font-inter)] font-normal capitalize text-[16px] leading-[1.6] text-black">
+            Upload your video. Our editor network turns it into short clips and posts them across platforms.
           </p>
         </div>
 
-        <FooterColumn title="Platform" links={platformLinks} />
-        <FooterColumn title="Company" links={companyLinks} />
-        <FooterColumn title="Get Started" links={getStartedLinks} />
+        <FooterColumn title="Company" links={companyLinks} wait={120} />
+        <FooterColumn title="Get Started" links={getStartedLinks} wait={240} />
 
-        <div className="flex w-full shrink-0 flex-col items-start gap-8 sm:w-[321px]">
-          <div className="flex flex-col gap-5 items-start">
-            <p className="font-[family-name:var(--font-inter)] font-medium uppercase text-[20px] leading-[1.2] text-white whitespace-nowrap">
-              Growth Tips
-            </p>
-            <p className="font-[family-name:var(--font-inter)] font-normal capitalize text-[16px] leading-[1.2] text-white whitespace-nowrap">
-              Monthly, no spam.
-            </p>
-          </div>
+        <div style={delay(360)} className="foot-in flex w-full shrink-0 flex-col items-start gap-8 sm:w-[321px]">
           <div className="flex flex-col gap-5 items-start w-full">
-            <p className="font-[family-name:var(--font-inter)] font-medium uppercase text-[20px] leading-[1.2] text-white w-full">
-              Subscribe our newsletter
+            <p className="font-[family-name:var(--font-inter)] font-medium uppercase text-[16px] leading-[1.5] text-black w-full">
+              Subscribe to our newsletter
             </p>
             <form
-              className="relative w-full h-12 rounded-full bg-white overflow-hidden"
+              className="relative w-full h-12 rounded-full border border-[#780AC1] bg-white overflow-hidden transition-shadow duration-300 focus-within:shadow-[0_0_0_4px_rgba(120,10,193,0.18)]"
               onSubmit={(e) => e.preventDefault()}
             >
-              <input
+              <input suppressHydrationWarning
                 type="email"
                 required
                 placeholder="Enter your email"
-                className="w-full h-full pl-5 pr-[60px] bg-transparent outline-none font-[family-name:var(--font-inter)] font-normal capitalize text-[14px] text-[#686868] placeholder:text-[#686868]"
+                className="w-full h-full pl-5 pr-[60px] bg-transparent outline-none font-[family-name:var(--font-inter)] font-normal capitalize text-[14px] text-[#780AC1] placeholder:text-[#780AC1]"
               />
-              <button
+              <button suppressHydrationWarning
                 type="submit"
                 aria-label="Subscribe"
-                className="absolute right-0 top-0 flex items-center justify-center size-12 rounded-full bg-[#780AC1] text-white"
+                className="absolute right-0 top-1/2 -translate-y-1/2 [&_svg]:transition-[translate] [&_svg]:duration-300 hover:[&_svg]:translate-x-1 motion-reduce:[&_svg]:transition-none flex items-center justify-center size-12 rounded-full bg-[#780AC1] text-white"
               >
                 <ArrowIcon />
               </button>
@@ -147,7 +134,7 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="flex gap-5 items-center w-full mt-[60px]">
+      <div className="foot-social flex gap-5 items-center w-full mt-[60px]">
         <SocialIcon label="LinkedIn">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
@@ -179,10 +166,10 @@ const Footer = () => {
         </SocialIcon>
       </div>
 
-      <div className="w-full h-px bg-white/40 mt-10" />
+      <div className="w-full h-px bg-[#D59EFB]/50 mt-10" />
 
-      <div className="flex items-center justify-between w-full mt-5 flex-wrap gap-4">
-        <p className="font-[family-name:var(--font-inter)] font-normal capitalize text-[16px] leading-[1.2] text-white whitespace-nowrap">
+      <div className="foot-in flex items-center justify-between w-full mt-5 flex-wrap gap-4">
+        <p className="font-[family-name:var(--font-inter)] font-normal capitalize text-[16px] leading-[1.2] text-black whitespace-nowrap">
           © 2026 Driptoseed. All rights reserved.
         </p>
         <div className="flex gap-5 items-center flex-wrap">
@@ -190,10 +177,10 @@ const Footer = () => {
             <Link
               key={link.href}
               href={link.href}
-              className="flex items-center gap-2 font-[family-name:var(--font-inter)] font-normal capitalize text-[16px] leading-[1.2] text-white whitespace-nowrap transition-opacity hover:opacity-75"
+              className="flex items-center gap-2 font-[family-name:var(--font-inter)] font-normal capitalize text-[16px] leading-[1.2] text-black whitespace-nowrap"
             >
               <span aria-hidden="true">•</span>
-              {link.name}
+              <span className="foot-link">{link.name}</span>
             </Link>
           ))}
         </div>

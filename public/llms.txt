@@ -17,7 +17,6 @@ Drip offers three connected services: clipping (cutting long-form videos into sh
 - [About](https://www.driptoseed.com/about): who Drip is and how it works
 - [The Creator Growth Framework](https://www.driptoseed.com/network): the clip, seed and distribute framework
 - [Case studies and resources](https://www.driptoseed.com/resources): illustrative write-ups of Drip's approach by creator niche
-- [FAQ](https://www.driptoseed.com/faq): answers about the services, working with Drip and the editor program
 
 ## Work with Drip
 

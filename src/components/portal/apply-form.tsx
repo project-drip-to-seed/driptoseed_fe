@@ -143,10 +143,10 @@ function buildPayload(role: Role, v: Values, mode: "create" | "edit") {
 
 function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
-    <Card className="flex flex-col gap-5">
+    <Card className="flex flex-col gap-5 !rounded-2xl !border-[#EED7FF] sm:!p-8">
       <div className="flex flex-col gap-1">
-        <h2 className="font-kugile text-[22px] leading-[1.3] text-black">{title}</h2>
-        {description && <p className="text-[14px] leading-[1.5] text-[#686868]">{description}</p>}
+        <h2 className="text-[24px] font-semibold leading-[1.3] text-[#780AC1]">{title}</h2>
+        {description && <p className="text-base leading-[1.5] text-[#686868]">{description}</p>}
       </div>
       {children}
     </Card>
@@ -232,7 +232,7 @@ export default function ApplyForm({
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6" aria-busy={loading}>
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-10 [&_input]:transition [&_input:hover]:border-[#780AC1]/60 [&_select]:cursor-pointer [&_select:hover]:border-[#780AC1]/60 [&_textarea:hover]:border-[#780AC1]/60 [&_[aria-pressed]]:cursor-pointer [&_[aria-pressed]:hover]:-translate-y-0.5 [&_[aria-pressed]:hover]:border-[#780AC1] [&_[aria-pressed=false]]:border-[#E7CCFD] [&_[aria-pressed=false]]:text-[#780AC1]/70 [&_label]:text-base [&_label]:text-[#780AC1] [&_input]:border-[#E7CCFD] [&_select]:border-[#E7CCFD] [&_textarea]:border-[#E7CCFD]" aria-busy={loading}>
       {formError && <FormAlert>{formError}</FormAlert>}
       {saved && <FormAlert tone="success">Your application was updated and sent back for review.</FormAlert>}
 
@@ -241,7 +241,7 @@ export default function ApplyForm({
           title="Your account"
           description="You'll use this to log in and follow your application."
         >
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <Field label="Full name" required error={err("full_name")} htmlFor="full_name">
               <TextInput id="full_name" autoComplete="name" value={values.full_name} onChange={(v) => set("full_name", v)} invalid={!!err("full_name")} maxLength={80} />
             </Field>
@@ -264,7 +264,7 @@ export default function ApplyForm({
             title="About you and your content"
             description="Brands, influencers, or anyone with a video that deserves a bigger audience can apply."
           >
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               <Field label="You're applying as" required error={err("creator_type")} htmlFor="creator_type">
                 <Select id="creator_type" value={values.creator_type} onChange={(v) => set("creator_type", v)} options={meta.creator_types} placeholder="Choose one" invalid={!!err("creator_type")} />
               </Field>
@@ -299,10 +299,10 @@ export default function ApplyForm({
       ) : (
         <>
           <Section title="Your editing" description="Tell us how you edit and what you've made.">
-            <Field label="Portfolio link" required error={err("portfolio_url")} hint="Reel, Behance, Drive folder, website: anything that shows your work." htmlFor="portfolio_url">
-              <TextInput id="portfolio_url" type="url" placeholder="https://" value={values.portfolio_url} onChange={(v) => set("portfolio_url", v)} invalid={!!err("portfolio_url")} />
-            </Field>
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <Field label="Portfolio" required error={err("portfolio_url")} hint="Reel, Behance, Drive folder or website." htmlFor="portfolio_url">
+                <TextInput id="portfolio_url" type="url" placeholder="https://" value={values.portfolio_url} onChange={(v) => set("portfolio_url", v)} invalid={!!err("portfolio_url")} />
+              </Field>
               <Field label="Experience" required error={err("experience")} htmlFor="experience">
                 <Select id="experience" value={values.experience} onChange={(v) => set("experience", v)} options={meta.experience_levels} placeholder="Years editing" invalid={!!err("experience")} />
               </Field>
@@ -310,18 +310,15 @@ export default function ApplyForm({
                 <Select id="weekly_availability" value={values.weekly_availability} onChange={(v) => set("weekly_availability", v)} options={meta.weekly_availability} placeholder="Hours per week" invalid={!!err("weekly_availability")} />
               </Field>
             </div>
+            <Field label="Niches" required error={err("niches")} hint="Pick up to 5. We match you with creators in these niches.">
+              <ChipGroup options={meta.niches} value={values.niches} onChange={(v) => set("niches", v)} max={5} />
+            </Field>
             <Field label="Tools you use" required error={err("tools")}>
               <ChipGroup options={meta.editing_tools} value={values.tools} onChange={(v) => set("tools", v)} />
             </Field>
           </Section>
 
           <ChannelsSection role="editor" values={values} set={set} err={err} />
-
-          <Section title="What you edit" description="We match you with creators in the niches you know.">
-            <Field label="Niches" required error={err("niches")} hint="Pick up to 5.">
-              <ChipGroup options={meta.niches} value={values.niches} onChange={(v) => set("niches", v)} max={5} />
-            </Field>
-          </Section>
 
           <SamplesAndNotes
             values={values}
@@ -336,7 +333,7 @@ export default function ApplyForm({
         </>
       )}
 
-      <Card className="flex flex-col gap-5">
+      <Card className="flex flex-col gap-5 !rounded-2xl !border-[#EED7FF] sm:!p-8">
         <Checkbox checked={values.consent} onChange={(v) => set("consent", v)} invalid={!!err("consent")}>
           I agree to the{" "}
           <Link href="/privacy" target="_blank" className="text-[#780AC1] underline">
@@ -350,8 +347,9 @@ export default function ApplyForm({
         </Checkbox>
         {err("consent") && <p role="alert" className="-mt-3 text-[13px] text-[#C53030]">{err("consent")}</p>}
         <div className="flex flex-wrap items-center gap-4">
-          <SubmitButton loading={loading} loadingText={mode === "create" ? "Submitting…" : "Saving…"}>
+          <SubmitButton className="!rounded-lg cursor-pointer transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(120,10,193,0.3)] active:translate-y-0 [&>span]:inline-block [&>span]:transition-transform [&:hover>span]:translate-x-1" loading={loading} loadingText={mode === "create" ? "Submitting…" : "Saving…"}>
             {mode === "create" ? "Submit application" : "Save and resubmit"}
+            <span aria-hidden="true">→</span>
           </SubmitButton>
           {mode === "create" && (
             <p className="text-[13px] text-[#686868]">
@@ -392,7 +390,7 @@ function ChannelsSection({
       }
     >
       {err("socials") && <p role="alert" className="text-[13px] text-[#C53030]">{err("socials")}</p>}
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {CHANNELS.map(({ key, label, placeholder }) => (
           <Field key={key} label={label} error={err(`socials.${key}`)} htmlFor={key}>
             <TextInput id={key} type="url" placeholder={placeholder} value={values[key]} onChange={(v) => set(key, v)} invalid={!!err(`socials.${key}`)} />
@@ -425,7 +423,7 @@ function SamplesAndNotes({
   return (
     <Section title="A bit more">
       <Field label={samplesLabel} hint={samplesHint} error={err("sample_links")}>
-        <div className="flex flex-col gap-3">
+        <div className="grid gap-3 md:grid-cols-3">
           {values.sample_links.map((link, i) => (
             <div key={i} className="flex flex-col gap-1">
               <TextInput

@@ -66,15 +66,6 @@ export const pages = {
     changeFrequency: "weekly",
     priority: 0.8,
   },
-  faq: {
-    path: "/faq",
-    title: "Frequently Asked Questions About Clipping & Seeding",
-    description:
-      "Answers to common questions about Drip's clipping, seeding and distribution services, how we work with creators, and how our editor program pays.",
-    label: "FAQ",
-    changeFrequency: "monthly",
-    priority: 0.6,
-  },
   contact: {
     path: "/contact",
     title: "Contact Drip: Talk to Our Creator Growth Team",

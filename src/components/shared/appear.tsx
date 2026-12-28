@@ -43,7 +43,11 @@ export default function Appear({
   }, []);
 
   return (
-    <div ref={ref} className={className} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
+    <div
+      ref={ref}
+      className={className}
+      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+    >
       {children}
     </div>
   );

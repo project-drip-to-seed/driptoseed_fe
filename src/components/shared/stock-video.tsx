@@ -22,8 +22,13 @@ function allowedAtOnce(): number {
 }
 
 function motionAllowed(): boolean {
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches && !connection?.saveData;
+  const connection = (
+    navigator as Navigator & { connection?: { saveData?: boolean } }
+  ).connection;
+  return (
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    !connection?.saveData
+  );
 }
 
 function startWhatFits() {
@@ -68,7 +73,13 @@ function sharedObserver(): IntersectionObserver {
  * A silent, looping preview clip that fills its container (like a photo set to `object-cover`).
  * It shows its preview image until it is needed; see the scheduler above for when it plays.
  */
-export default function StockVideo({ clip, className = "" }: { clip: StockClip; className?: string }) {
+export default function StockVideo({
+  clip,
+  className = "",
+}: {
+  clip: StockClip;
+  className?: string;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
