@@ -33,29 +33,28 @@ export default function LoginForm() {
   }
 
   return (
-    <Card className="flex flex-col gap-6 !p-6 sm:!p-8">
+    <Card className="flex flex-col gap-6 !border-[#EEE] !p-5 sm:!p-10 [&_input]:border-[#E7CCFD] [&_input]:transition [&_input:hover]:border-[#780AC1]/60 [&_label]:text-base [&_label]:text-[#780AC1]">
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5" aria-busy={loading}>
         {error && <FormAlert>{error}</FormAlert>}
-        <Field label="Email" htmlFor="email">
+        <Field label="Email" required htmlFor="email">
           <TextInput id="email" type="email" autoComplete="username" value={email} onChange={setEmail} autoFocus />
         </Field>
-        <Field label="Password" htmlFor="password">
+        <Field label="Password" required htmlFor="password">
           <PasswordInput id="password" autoComplete="current-password" value={password} onChange={setPassword} maxLength={128} />
         </Field>
-        <SubmitButton loading={loading} loadingText="Logging in…" className="w-full !py-3.5">
-          Log in
+        <SubmitButton loading={loading} loadingText="Logging in…" className="w-full !rounded-xl !py-4 !text-lg !font-bold cursor-pointer transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(120,10,193,0.3)]">
+          Login
         </SubmitButton>
       </form>
-      <div className="border-t border-[#D59EFB]/40 pt-5 text-[14px] leading-[1.6] text-[#686868]">
+      <div className="text-center text-[12px] sm:text-[14px] leading-[1.6] text-[#686868]">
         New to Drip?{" "}
         <Link href="/apply/creator" className="text-[#780AC1] underline">
           Apply as a creator
         </Link>{" "}
         or{" "}
         <Link href="/apply/editor" className="text-[#780AC1] underline">
-          apply as an editor
+          as an editor
         </Link>
-        .
       </div>
     </Card>
   );

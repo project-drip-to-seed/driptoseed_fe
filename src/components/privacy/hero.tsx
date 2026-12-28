@@ -1,6 +1,10 @@
+import { Plus_Jakarta_Sans } from "next/font/google";
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"] });
+
 const PrivacyHero = () => {
   return (
-    <section className="relative h-auto min-h-[320px] w-full overflow-hidden bg-[#F2E7F9] pb-16 pt-28 sm:min-h-[360px] sm:pt-32 lg:h-[402px] lg:py-0">
+    <section className={`${jakarta.className} relative h-auto min-h-[320px] w-full overflow-hidden bg-[#8A2FC8] pb-16 lg:bg-[#F2E7F9] pt-28 sm:min-h-[360px] sm:pt-32 lg:h-[402px] lg:py-0`}>
       <div className="absolute left-[-234px] top-[-243px] size-[400px] sm:size-[600px] lg:size-[851px]">
         <div className="absolute inset-[-71.68%]">
           <img
@@ -35,10 +39,10 @@ const PrivacyHero = () => {
       </div>
 
       <div className="relative left-1/2 z-10 flex w-[900px] max-w-[calc(100%-40px)] -translate-x-1/2 flex-col items-center gap-1 text-center text-white capitalize lg:absolute lg:bottom-[80px]">
-        <h1 className="w-full font-kugile text-[42px] leading-[1.3] sm:text-[50px] lg:text-[57px] lg:leading-[1.4]">
+        <h1 className="w-full font-semibold text-[42px] leading-[1.3] sm:text-[50px] lg:text-[57px] lg:leading-[1.4]">
           Privacy Policy
         </h1>
-        <p className="w-full font-[family-name:var(--font-inter)] text-[14px] font-normal leading-[1.5] sm:text-[16px] sm:leading-[1.6]">
+        <p className="w-full text-[14px] font-normal leading-[1.5] sm:text-[16px] sm:leading-[1.6]">
           Your privacy matters to us. Here is what we collect, how we use it, and the choices you have.
         </p>
       </div>

@@ -114,20 +114,6 @@ export function breadcrumbNode(path: string, items: { name: string; path: string
   };
 }
 
-/** The questions on a page and their answers, word for word. */
-export function faqNode(path: string, faqs: { question: string; answer: string }[]): Node {
-  return {
-    "@type": "FAQPage",
-    "@id": `${absoluteUrl(path)}#faq`,
-    url: absoluteUrl(path),
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer },
-    })),
-  };
-}
-
 /** One of Drip's services, provided by the organization. */
 export function serviceNode({
   path,

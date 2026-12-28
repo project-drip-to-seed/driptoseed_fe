@@ -41,8 +41,10 @@ async function carry(request: NextRequest): Promise<Response> {
 
   const headers = apiHeaders({ session: request.cookies.get(SESSION_COOKIE)?.value, visitor: visitorIp(request.headers) });
   headers.accept = "application/json";
+  // The API only accepts the live site's origin, so in local development (http://localhost:3000) the origin is not
+  // passed on. The check above has already confirmed the request came from this site's own pages.
   const origin = request.headers.get("origin");
-  if (origin) headers.origin = origin;
+  if (origin && process.env.NODE_ENV === "production") headers.origin = origin;
 
   let body: ArrayBuffer | undefined;
   if (!SAFE_METHODS.has(request.method)) {

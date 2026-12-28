@@ -20,14 +20,19 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   {
     key: "Content-Security-Policy",
-    value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests",
+    // upgrade-insecure-requests only in production: in development it would make a phone on the local network
+    // ask for scripts and styles over https, which the dev server does not speak, so nothing would load.
+    value: `frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'${process.env.NODE_ENV === "production" ? "; upgrade-insecure-requests" : ""}`,
   },
 ];
 
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
+  // Smaller pictures: AVIF where the browser can read it, WebP otherwise; the converted copies are kept a month.
+  images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 2592000 },
   poweredByHeader: false, // don't announce the framework
+  allowedDevOrigins: ["192.168.*.*", "*.ngrok-free.dev"], // lets a phone open the dev server, over Wi-Fi or an ngrok tunnel
 
   async headers() {
     return [
@@ -55,6 +60,8 @@ const nextConfig: NextConfig = {
       { source: "/apply-creator", destination: "/apply/creator", permanent: true },
       { source: "/become-editor", destination: "/apply/editor", permanent: true },
       { source: "/apply-editor", destination: "/apply/editor", permanent: true },
+      // The FAQ page was removed; the same questions are on the home page.
+      { source: "/faq", destination: "/", permanent: true },
       // /solutions has no page of its own: send it to the overview that covers all the services. Not permanent, so
       // a real /solutions page can replace this later without browsers remembering the redirect.
       { source: "/solutions", destination: "/solutions/creator-growth", permanent: false },

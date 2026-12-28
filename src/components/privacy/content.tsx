@@ -1,3 +1,7 @@
+import { Plus_Jakarta_Sans } from "next/font/google";
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"] });
+
 const SectionHeading = ({
   lead,
   accent,
@@ -5,14 +9,14 @@ const SectionHeading = ({
   lead: string;
   accent: string;
 }) => (
-  <p className="font-kugile leading-[1.2] text-[26px] sm:text-[30px] lg:text-[36px] text-black w-full">
+  <p className="font-semibold leading-[1.2] text-[26px] sm:text-[30px] lg:text-[36px] text-black w-full">
     {lead}
     <span className="text-[#780AC1]">{accent}</span>
   </p>
 );
 
 const SubHeading = ({ children }: { children: string }) => (
-  <p className="font-[family-name:var(--font-inter)] font-semibold leading-[1.2] text-[20px] sm:text-[24px] text-black w-full">
+  <p className="font-semibold leading-[1.2] text-[20px] sm:text-[24px] text-black w-full">
     {children}
   </p>
 );
@@ -20,7 +24,7 @@ const SubHeading = ({ children }: { children: string }) => (
 const Bullet = ({ label, text }: { label?: string; text: string }) => (
   <li className="leading-[1.6] list-disc ms-[24px]">
     {label && (
-      <span className="font-[family-name:var(--font-inter)] font-medium text-[#780AC1]">
+      <span className="font-medium text-[#780AC1]">
         {`${label}: `}
       </span>
     )}
@@ -134,19 +138,19 @@ const otherSections = [
 
 const PrivacyContent = () => {
   return (
-    <section className="w-full py-12 px-5 sm:px-8 md:px-12 lg:py-20 lg:px-20 bg-white">
+    <section className={`${jakarta.className} w-full py-12 px-5 sm:px-8 md:px-12 lg:py-20 lg:px-20 bg-white`}>
       <div className="mx-auto flex max-w-[900px] flex-col gap-14 items-start lg:gap-20">
-        <p className="font-[family-name:var(--font-inter)] text-[14px] leading-[1.6] text-[#686868]">
+        <p className="text-[14px] leading-[1.6] text-[#686868]">
           Last updated: July 22, 2026
         </p>
 
         {/* Introduction */}
         <div className="flex flex-col gap-3 items-start w-full">
-          <p className="font-kugile leading-[1.2] text-[26px] sm:text-[30px] lg:text-[36px] text-black w-full">
+          <p className="font-semibold leading-[1.2] text-[26px] sm:text-[30px] lg:text-[36px] text-black w-full">
             Introduction
           </p>
           <div className="flex flex-col gap-4 items-start w-full">
-            <p className="font-[family-name:var(--font-inter)] text-[16px] leading-[1.6] text-[#686868]">
+            <p className="text-[16px] leading-[1.6] text-[#686868]">
               Welcome to Drip. We are committed to protecting your privacy
               and ensuring the security of your personal information. This
               Privacy Policy explains how we collect, use, disclose, and
@@ -154,12 +158,12 @@ const PrivacyContent = () => {
               creator growth platform, including our content seeding,
               clipping, and distribution services.
             </p>
-            <p className="font-[family-name:var(--font-inter)] text-[16px] leading-[1.6] text-[#686868]">
+            <p className="text-[16px] leading-[1.6] text-[#686868]">
               Your personal data is processed in accordance with this
               Privacy Policy and any applicable data protection laws and
               regulations.
             </p>
-            <p className="font-[family-name:var(--font-inter)] text-[16px] leading-[1.6] text-[#686868]">
+            <p className="text-[16px] leading-[1.6] text-[#686868]">
               By using our platform, you agree to the collection and use of
               information in accordance with this policy. If you do not
               agree with our policies and practices, please do not use our
@@ -175,10 +179,10 @@ const PrivacyContent = () => {
             {dataCategories.map((category) => (
               <div key={category.title} className="flex flex-col gap-3 items-start w-full">
                 <SubHeading>{category.title}</SubHeading>
-                <p className="font-[family-name:var(--font-inter)] text-[16px] leading-[1.6] text-[#686868]">
+                <p className="text-[16px] leading-[1.6] text-[#686868]">
                   {category.intro}
                 </p>
-                <ul className="flex flex-col gap-2 w-full font-[family-name:var(--font-inter)] text-[16px] text-[#686868]">
+                <ul className="flex flex-col gap-2 w-full text-[16px] text-[#686868]">
                   {category.items.map((item, index) => (
                     <Bullet key={index} label={item.label} text={item.text} />
                   ))}
@@ -191,10 +195,10 @@ const PrivacyContent = () => {
         {/* How We Use Your Information */}
         <div className="flex flex-col gap-3 items-start w-full">
           <SectionHeading lead="How We Use " accent="Your Information" />
-          <p className="font-[family-name:var(--font-inter)] text-[16px] leading-[1.6] text-[#686868]">
+          <p className="text-[16px] leading-[1.6] text-[#686868]">
             We use the collected information for the following purposes:
           </p>
-          <ul className="flex flex-col gap-2 w-full font-[family-name:var(--font-inter)] text-[16px] text-[#686868]">
+          <ul className="flex flex-col gap-2 w-full text-[16px] text-[#686868]">
             {usageItems.map((item, index) => (
               <Bullet key={index} label={item.label} text={item.text} />
             ))}
@@ -204,7 +208,7 @@ const PrivacyContent = () => {
         {otherSections.map((section) => (
           <div key={section.accent} className="flex flex-col gap-3 items-start w-full">
             <SectionHeading lead={section.lead} accent={section.accent} />
-            <p className="font-[family-name:var(--font-inter)] text-[16px] leading-[1.6] text-[#686868]">
+            <p className="text-[16px] leading-[1.6] text-[#686868]">
               {section.body}
             </p>
           </div>
@@ -212,7 +216,7 @@ const PrivacyContent = () => {
 
         <div className="flex flex-col gap-3 items-start w-full">
           <SectionHeading lead="Contact " accent="Us" />
-          <p className="font-[family-name:var(--font-inter)] text-[16px] leading-[1.6] text-[#686868]">
+          <p className="text-[16px] leading-[1.6] text-[#686868]">
             If you have any questions about this Privacy Policy, please
             contact us at{" "}
             <a

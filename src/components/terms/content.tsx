@@ -1,3 +1,7 @@
+import { Plus_Jakarta_Sans } from "next/font/google";
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"] });
+
 const SectionHeading = ({
   lead,
   accent,
@@ -5,14 +9,14 @@ const SectionHeading = ({
   lead: string;
   accent: string;
 }) => (
-  <p className="font-kugile leading-[1.2] text-[26px] sm:text-[30px] lg:text-[36px] text-black w-full">
+  <p className="font-semibold leading-[1.2] text-[26px] sm:text-[30px] lg:text-[36px] text-black w-full">
     {lead}
     <span className="text-[#780AC1]">{accent}</span>
   </p>
 );
 
 const SubHeading = ({ children }: { children: string }) => (
-  <p className="font-[family-name:var(--font-inter)] font-semibold leading-[1.2] text-[20px] sm:text-[24px] text-black w-full">
+  <p className="font-semibold leading-[1.2] text-[20px] sm:text-[24px] text-black w-full">
     {children}
   </p>
 );
@@ -20,7 +24,7 @@ const SubHeading = ({ children }: { children: string }) => (
 const Bullet = ({ label, text }: { label?: string; text: string }) => (
   <li className="leading-[1.6] list-disc ms-[24px]">
     {label && (
-      <span className="font-[family-name:var(--font-inter)] font-medium text-[#780AC1]">
+      <span className="font-medium text-[#780AC1]">
         {`${label}: `}
       </span>
     )}
@@ -107,25 +111,25 @@ const otherSections = [
 
 const TermsContent = () => {
   return (
-    <section className="w-full py-12 px-5 sm:px-8 md:px-12 lg:py-20 lg:px-20 bg-white">
+    <section className={`${jakarta.className} w-full py-12 px-5 sm:px-8 md:px-12 lg:py-20 lg:px-20 bg-white`}>
       <div className="mx-auto flex max-w-[900px] flex-col gap-14 items-start lg:gap-20">
-        <p className="font-[family-name:var(--font-inter)] text-[14px] leading-[1.6] text-[#686868]">
+        <p className="text-[14px] leading-[1.6] text-[#686868]">
           Last updated: July 22, 2026
         </p>
 
         {/* Introduction */}
         <div className="flex flex-col gap-3 items-start w-full">
-          <p className="font-kugile leading-[1.2] text-[26px] sm:text-[30px] lg:text-[36px] text-black w-full">
+          <p className="font-semibold leading-[1.2] text-[26px] sm:text-[30px] lg:text-[36px] text-black w-full">
             Introduction
           </p>
           <div className="flex flex-col gap-4 items-start w-full">
-            <p className="font-[family-name:var(--font-inter)] text-[16px] leading-[1.6] text-[#686868]">
+            <p className="text-[16px] leading-[1.6] text-[#686868]">
               Welcome to Drip. These Terms &amp; Conditions govern your use of
               our website and creator growth platform, including our content
               seeding, clipping, and distribution services, and our Creator
               and Editor programs.
             </p>
-            <p className="font-[family-name:var(--font-inter)] text-[16px] leading-[1.6] text-[#686868]">
+            <p className="text-[16px] leading-[1.6] text-[#686868]">
               By accessing or using our platform, you agree to be bound by
               these Terms. If you do not agree with any part of these Terms,
               please do not use our platform.
@@ -136,7 +140,7 @@ const TermsContent = () => {
         {/* Eligibility */}
         <div className="flex flex-col gap-3 items-start w-full">
           <SectionHeading lead="" accent="Eligibility" />
-          <p className="font-[family-name:var(--font-inter)] text-[16px] leading-[1.6] text-[#686868]">
+          <p className="text-[16px] leading-[1.6] text-[#686868]">
             You must be at least 18 years old, or the age of legal majority in
             your jurisdiction, to apply as a creator or editor, or to submit
             information through our contact form. By using our platform, you
@@ -151,10 +155,10 @@ const TermsContent = () => {
             {programTerms.map((program) => (
               <div key={program.title} className="flex flex-col gap-3 items-start w-full">
                 <SubHeading>{program.title}</SubHeading>
-                <p className="font-[family-name:var(--font-inter)] text-[16px] leading-[1.6] text-[#686868]">
+                <p className="text-[16px] leading-[1.6] text-[#686868]">
                   {program.intro}
                 </p>
-                <ul className="flex flex-col gap-2 w-full font-[family-name:var(--font-inter)] text-[16px] text-[#686868]">
+                <ul className="flex flex-col gap-2 w-full text-[16px] text-[#686868]">
                   {program.items.map((item, index) => (
                     <Bullet key={index} label={item.label} text={item.text} />
                   ))}
@@ -167,10 +171,10 @@ const TermsContent = () => {
         {/* Acceptable Use */}
         <div className="flex flex-col gap-3 items-start w-full">
           <SectionHeading lead="Acceptable " accent="Use" />
-          <p className="font-[family-name:var(--font-inter)] text-[16px] leading-[1.6] text-[#686868]">
+          <p className="text-[16px] leading-[1.6] text-[#686868]">
             When using our platform, you agree that you will not:
           </p>
-          <ul className="flex flex-col gap-2 w-full font-[family-name:var(--font-inter)] text-[16px] text-[#686868]">
+          <ul className="flex flex-col gap-2 w-full text-[16px] text-[#686868]">
             {acceptableUse.map((item, index) => (
               <Bullet key={index} text={item.text} />
             ))}
@@ -180,7 +184,7 @@ const TermsContent = () => {
         {otherSections.map((section) => (
           <div key={section.accent} className="flex flex-col gap-3 items-start w-full">
             <SectionHeading lead={section.lead} accent={section.accent} />
-            <p className="font-[family-name:var(--font-inter)] text-[16px] leading-[1.6] text-[#686868]">
+            <p className="text-[16px] leading-[1.6] text-[#686868]">
               {section.body}
             </p>
           </div>
@@ -188,7 +192,7 @@ const TermsContent = () => {
 
         <div className="flex flex-col gap-3 items-start w-full">
           <SectionHeading lead="Contact " accent="Us" />
-          <p className="font-[family-name:var(--font-inter)] text-[16px] leading-[1.6] text-[#686868]">
+          <p className="text-[16px] leading-[1.6] text-[#686868]">
             If you have any questions about these Terms &amp; Conditions,
             please contact us at{" "}
             <a

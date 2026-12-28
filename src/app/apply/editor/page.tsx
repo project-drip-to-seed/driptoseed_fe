@@ -1,14 +1,16 @@
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { redirect } from "next/navigation";
 import ApplyForm from "@/components/portal/apply-form";
-import PageBand, { PortalDown } from "@/components/portal/page-band";
-import { Card } from "@/components/portal/ui";
+import ApplyHeader from "@/components/portal/apply-header";
+import { PortalDown } from "@/components/portal/page-band";
 import PageSchema from "@/components/shared/page-schema";
 import { metadataFor } from "@/lib/page-seo";
-import { compactNumber, formatNumber } from "@/lib/portal/format";
 import { getMeta, getSession } from "@/lib/portal/server";
 import type { Meta, Session } from "@/lib/portal/types";
 
 export const metadata = metadataFor("applyEditor");
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"] });
 
 export const dynamic = "force-dynamic";
 
@@ -22,22 +24,14 @@ export default async function ApplyEditorPage() {
   }
   if (session) redirect("/dashboard");
 
-  const { per_clip_inr, views_threshold } = meta.payout;
-
   return (
-    <main className="relative bg-white">
+    <main className={`${jakarta.className} relative bg-white bg-[radial-gradient(#E4DCEA_1px,transparent_1px)] [background-size:28px_28px]`}>
       <PageSchema page="applyEditor" />
-      <PageBand
-        title="Apply as an Editor"
-        description="No pitching clients. Edit real creators' videos, post the clips on your own channels, and get paid when they perform."
+      <ApplyHeader
+        role="editor"
+        description="Share your work and join our network. Cut clips for creators and get paid for the views they earn"
       />
-      <div className="relative z-10 mx-auto -mt-16 flex max-w-[820px] flex-col gap-6 px-5 pb-20 font-[family-name:var(--font-inter)]">
-        <Card className="flex flex-col items-start gap-1 border-[#780AC1]/30 bg-[#FBF5FF] sm:flex-row sm:items-baseline sm:gap-4">
-          <span className="text-[40px] leading-[1.1] text-[#780AC1]">₹{formatNumber(per_clip_inr)}</span>
-          <span className="text-[16px] leading-[1.5] text-[#404040]">
-            for every clip you post on your own channel that reaches {compactNumber(views_threshold)}+ views. Remote, flexible, and it grows your own audience.
-          </span>
-        </Card>
+      <div className="mx-auto flex max-w-[1192px] flex-col gap-10 px-5 pb-20 lg:pt-12">
         <ApplyForm role="editor" meta={meta} />
       </div>
     </main>

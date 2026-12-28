@@ -1,88 +1,69 @@
+import { Plus_Jakarta_Sans } from "next/font/google";
+import ReelStrip from "./reel-strip";
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"] });
+
+export const stats = [
+  { value: "40+", label: "Creators" },
+  { value: "2K+", label: "Clips posted" },
+  { value: "100M +", label: "Views delivered" },
+  { value: "100+", label: "Active editors" },
+];
+
+const Arrow = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 12h16M13 5l7 7-7 7" />
+  </svg>
+);
+
+const button =
+  "flex h-14 items-center gap-2.5 rounded-xl px-6 text-base sm:text-lg font-bold whitespace-nowrap transition hover:-translate-y-0.5";
+
 const Hero = () => {
   return (
-    <section className="relative w-full overflow-hidden bg-[#F2E7F9] pb-10 pt-28 sm:pt-32 lg:h-[700px] lg:pb-0 lg:pt-0">
-      {/* Background glow blobs */}
-      <div className="absolute left-[-234px] top-[-243px] size-[400px] sm:size-[600px] lg:size-[851px]">
-        <div className="absolute inset-[-71.68%]">
-          <img
-            alt=""
-            className="block max-w-none size-full"
-            src="/media/bg/ellipse-left-v1.webp"
-          />
-        </div>
-      </div>
-      <div className="absolute right-[-387px] top-[-525px] size-[500px] sm:size-[760px] lg:size-[1080px]">
-        <div className="absolute inset-[-70.37%]">
-          <img
-            alt=""
-            className="block max-w-none size-full"
-            src="/media/bg/ellipse-right-v1.webp"
-          />
-        </div>
-      </div>
-
-      {/* Headline, copy, CTAs */}
-      <div className="relative flex w-full flex-col items-start gap-8 px-5 sm:px-8 md:px-12 lg:absolute lg:left-20 lg:top-[141px] lg:w-[734px] lg:px-0">
-        <div className="flex flex-col gap-3 items-start text-white w-full capitalize lg:gap-1">
-          <h1 className="font-kugile leading-[1.3] text-[32px] sm:text-[42px] md:text-[50px] lg:text-[57px] lg:leading-[1.4] w-full">
-            Great Content Deserves More Than Just Your Followers.
-          </h1>
-          <p className="font-[family-name:var(--font-inter)] font-normal leading-[1.6] text-[16px] w-full lg:w-[654px]">
-            We help creators grow beyond algorithms through strategic content
-            seeding, clipping, and distribution. Every piece of content gets
-            multiple opportunities to be discovered by the right audience.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-4 items-center sm:gap-5">
-          <a
-            href="/apply/creator"
-            className="bg-white capitalize font-[family-name:var(--font-inter)] font-normal leading-[1.2] px-6 py-3 rounded-full text-[#780AC1] text-[16px] whitespace-nowrap"
-          >
-            Apply as creator
-          </a>
-          <a
-            href="/apply/editor"
-            className="border border-white capitalize font-[family-name:var(--font-inter)] font-normal leading-[1.2] px-6 py-3 rounded-full text-white text-[16px] whitespace-nowrap"
-          >
-            Become an Editor
-          </a>
-        </div>
-      </div>
-
-      {/* Trusted-by avatars */}
-      <div className="relative mt-10 flex flex-wrap items-center gap-3 px-5 sm:px-8 md:px-12 lg:absolute lg:bottom-10 lg:left-20 lg:mt-0 lg:px-0">
-        <img
-          alt="Avatars of creators using Drip"
-          src="/general_assets/people_image_hero_sec.svg"
-          width={150}
-          height={68}
-          className="w-[120px] h-auto sm:w-[150px]"
-        />
-        <p className="capitalize font-[family-name:var(--font-inter)] font-normal leading-[1.4] text-[#780AC1] text-[16px] whitespace-nowrap">
-          Trusted by 100+ growing creators
+    <section
+      className={`${jakarta.className} relative w-full overflow-hidden bg-white bg-[radial-gradient(#E4DCEA_1px,transparent_1px)] [background-size:28px_28px] pt-28 text-black lg:pt-[216px]`}
+    >
+      <div className="reel-copy mx-auto flex max-w-[1000px] flex-col items-center px-5 text-center">
+        <h1 className="text-[40px] font-semibold leading-[1.25] sm:text-[40px] lg:text-[48px]">
+          Turn podcasts and long-form videos into{" "}
+          <span className="block text-[#540C8C]">30+ short viral clips</span>
+        </h1>
+        <p className="mt-3 text-base leading-[1.6] sm:text-lg">
+          Upload your video. Our editor network turns it into short clips and posts them across social platforms.
         </p>
+
+        <div className="mt-8 flex flex-wrap justify-center gap-3 max-sm:w-full max-sm:flex-col max-sm:px-2.5 max-sm:[&>a]:justify-center lg:mt-10">
+          <a href="/apply/creator" className={`${button} bg-[#780AC1] text-white hover:bg-[#6408A3]`}>
+            Apply as a Creator
+            <Arrow />
+          </a>
+          <a href="/apply/editor" className={`${button} border border-[#333] bg-white hover:bg-[#F6EEFC]`}>
+            Become an Editor
+            <Arrow />
+          </a>
+        </div>
+      </div>
+      <div className="mt-8 lg:mt-10">
+        <noscript>
+          <style>{".reel-row[data-intro] .reel-card, .reel-copy > * { opacity: 1 !important }"}</style>
+        </noscript>
+        <ReelStrip />
       </div>
 
-      {/* Product mockup: the shared dashboard picture (67 KB, also used further down the site), cropped and given
-          its shadow with CSS. It used to be a 2 MB SVG with a 2400x2400 PNG inside it, and it is the biggest thing
-          on the first screen, so it is also the one the browser should fetch first. */}
-      <div className="relative mt-10 w-full px-5 sm:px-8 md:px-12 lg:absolute lg:bottom-0 lg:right-[76px] lg:mt-0 lg:w-[615px] lg:h-[575px] lg:px-0">
-        <div className="relative aspect-[615/575] w-full lg:h-full">
-          <div className="absolute left-[7.154%] top-0 h-[93.043%] w-[92.195%] [filter:drop-shadow(-20px_24px_12px_rgba(0,0,0,0.25))]">
-            <div className="absolute inset-0 overflow-hidden">
-              <img
-                alt="Drip creator growth dashboard preview"
-                src="/media/dashboard-mockup-v1.webp"
-                width={1200}
-                height={1200}
-                fetchPriority="high"
-                decoding="async"
-                className="absolute left-[-11.71%] top-[-13.61%] h-[129.59%] w-[122.2%] max-w-none"
-              />
+      <div className="flex flex-col gap-8 px-5 py-12 sm:px-8 md:px-12 lg:flex-row lg:items-center lg:justify-between lg:px-20 lg:pb-20 lg:pt-10">
+        <h2 className="text-[28px] font-bold leading-[1.4] lg:text-[32px]">
+          Built To Amplify
+          <span className="block text-[#780AC1]">Creator Growth</span>
+        </h2>
+        <dl className="grid grid-cols-2 gap-x-8 gap-y-6 sm:flex sm:gap-12">
+          {stats.map((stat) => (
+            <div key={stat.label} className="flex flex-col-reverse">
+              <dt className="text-lg lg:text-[22px]">{stat.label}</dt>
+              <dd className="text-[40px] font-bold leading-[1.2] text-[#540C8C] lg:text-[48px]">{stat.value}</dd>
             </div>
-          </div>
-        </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

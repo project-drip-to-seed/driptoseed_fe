@@ -1,48 +1,16 @@
-const ContactHero = () => {
-  return (
-    <section className="relative h-auto min-h-[320px] w-full overflow-hidden bg-[#F2E7F9] pb-16 pt-28 sm:min-h-[360px] sm:pt-32 lg:h-[402px] lg:py-0">
-      <div className="absolute left-[-234px] top-[-243px] size-[400px] sm:size-[600px] lg:size-[851px]">
-        <div className="absolute inset-[-71.68%]">
-          <img
-            alt=""
-            aria-hidden="true"
-            className="block size-full max-w-none"
-            src="/media/bg/ellipse-left-v1.webp"
-          />
-        </div>
-      </div>
+import { Plus_Jakarta_Sans } from "next/font/google";
 
-      <div className="absolute right-[-387px] top-[-525px] size-[500px] sm:size-[760px] lg:size-[1080px]">
-        <div className="absolute inset-[-70.37%]">
-          <img
-            alt=""
-            aria-hidden="true"
-            className="block size-full max-w-none"
-            src="/media/bg/ellipse-right-v1.webp"
-          />
-        </div>
-      </div>
-      <div className="absolute left-[180px] top-[191px] hidden size-[1080px] lg:block">
-        <div className="absolute inset-[-75.93%]">
-          <img
-            alt=""
-            aria-hidden="true"
-            className="block size-full max-w-none"
-            src="/media/bg/ellipse-bottom-v1.webp"
-          />
-        </div>
-      </div>
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"] });
 
-      <div className="relative left-1/2 z-10 flex w-[900px] max-w-[calc(100%-40px)] -translate-x-1/2 flex-col items-center gap-1 text-center text-white capitalize lg:absolute lg:bottom-[80px]">
-        <h1 className="w-full font-kugile text-[42px] leading-[1.3] sm:text-[50px] lg:text-[57px] lg:leading-[1.4]">
-          Contact Us
-        </h1>
-        <p className="w-full font-[family-name:var(--font-inter)] text-[14px] font-normal leading-[1.5] sm:text-[16px] sm:leading-[1.6]">
-          Have a question, or ready to grow beyond your followers? Tell us about your content and we&apos;ll show you how Drip can help.
-        </p>
-      </div>
-    </section>
-  );
-};
+const ContactHero = () => (
+  <section
+    className={`${jakarta.className} w-full bg-white bg-[radial-gradient(#E4DCEA_1px,transparent_1px)] [background-size:28px_28px] px-9 pb-14 pt-32 text-center sm:px-5 lg:px-20 lg:pb-[100px] lg:pt-[204px]`}
+  >
+    <h1 className="text-[48px] font-semibold leading-[1.25] text-[#780AC1] lg:text-5xl">Let&apos;s talk</h1>
+    <p className="mt-3 text-2xl leading-[1.35] text-black sm:text-lg lg:text-2xl lg:leading-[1.4]">
+      Questions? We&apos;re here to help. Tell us what you need and we&apos;ll point you in the right direction
+    </p>
+  </section>
+);
 
 export default ContactHero;
