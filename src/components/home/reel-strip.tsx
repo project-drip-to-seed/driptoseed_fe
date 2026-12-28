@@ -31,7 +31,7 @@ const ReelStrip = () => {
   const [clipsOn, setClipsOn] = useState(false); // the five middle cards' own videos are loading, hidden until they appear
   const [start, setStart] = useState(65);
   const [duration, setDuration] = useState(0);
-  const [broken, setBroken] = useState(false); // the video could not be loaded: the cards stay empty
+  const [broken, setBroken] = useState(false); // the video could not be loaded: the cards show their stills
 
   const master = useRef<HTMLVideoElement | null>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -288,7 +288,9 @@ const ReelStrip = () => {
             <div
               key={index}
               aria-hidden={index >= reels.length}
-              className="reel-card relative mr-4 h-[288px] w-[180px] shrink-0 overflow-hidden rounded-[20px] bg-[rgba(213,158,251,0.6)] sm:mr-10 sm:h-[400px] sm:w-[250px] sm:rounded-3xl"
+              // a still from the card's clip lies under the video, so a slow or failed video never leaves the card empty
+              style={{ backgroundImage: `url(/media/home/hero-clip-${index % COLUMNS}.webp)` }}
+              className="reel-card relative mr-4 h-[288px] w-[180px] shrink-0 overflow-hidden rounded-[20px] bg-[rgba(213,158,251,0.6)] bg-cover bg-center sm:mr-10 sm:h-[400px] sm:w-[250px] sm:rounded-3xl"
             >
               {reel.video &&
                 !broken &&
